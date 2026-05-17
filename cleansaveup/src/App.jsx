@@ -364,6 +364,43 @@ const App = () => {
             font-size: 12px;
             color: #6b7280;
           }
+
+          /* Print button fixed at bottom-right for quick access */
+          .print-button {
+            position: fixed;
+            right: 20px;
+            bottom: 20px;
+            z-index: 9999;
+            padding: 12px 18px;
+            border-radius: 999px;
+            font-weight: 700;
+            background-color: #4f46e5;
+            color: white;
+            border: none;
+            box-shadow: 0 6px 18px rgba(79, 70, 229, 0.25);
+            cursor: pointer;
+          }
+          .print-button:hover {
+            background-color: #4338ca;
+          }
+
+          /* Print styles: hide the print button and adjust layout for printing */
+          @media print {
+            .print-button {
+              display: none !important;
+            }
+            body {
+              background: white !important;
+            }
+            .app-container {
+              box-shadow: none !important;
+              border: none !important;
+              max-width: 100% !important;
+              padding: 0 !important;
+              margin: 0 !important;
+              border-radius: 0 !important;
+            }
+          }
         `}
       </style>
 
@@ -581,6 +618,13 @@ const App = () => {
         <footer className="footer">
             <p style={{ marginBottom: '4px' }}>All data is stored locally in your browser's memory and will be lost on refresh.</p>
         </footer>
+        <button
+          className="print-button"
+          onClick={() => window.print()}
+          aria-label="Print report"
+        >
+          Print Report
+        </button>
       </div>
     </>
   );
